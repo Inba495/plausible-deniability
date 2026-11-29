@@ -315,6 +315,46 @@
   .hero-spark { position:absolute; color:#fff5bc; text-shadow:0 0 12px #ffbf2f; font-size:1.7rem; }
   .spark-a { left:28%; top:18%; animation:sparkFloat 3.5s ease-in-out infinite; }
   .spark-b { right:29%; bottom:13%; animation:sparkFloat 4.5s ease-in-out infinite reverse; }
+  .onboarding-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 auto 14px; max-width:840px; }
+  .onboarding-step { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid rgba(255,255,255,.14); border-radius:12px; background:rgba(8,48,58,.78); color:#d8f4f7; font-size:.82rem; font-weight:700; }
+  .onboarding-step b { display:grid; place-items:center; flex:none; width:25px; height:25px; border-radius:50%; background:var(--gold); color:var(--ink); border:2px solid var(--ink); }
+  .daily-tag { display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(255,191,47,.55); border-radius:99px; padding:4px 9px; color:#ffe3a0; font-size:.72rem; font-weight:800; margin-top:8px; }
+  .achievement-panel { margin-top:14px; }
+  .achievement-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-top:12px; }
+  .achievement-card { display:grid; grid-template-columns:38px minmax(0,1fr); gap:9px; align-items:center; border:2px solid var(--panel-line); border-radius:11px; padding:9px; background:rgba(255,255,255,.045); min-width:0; }
+  .achievement-card.locked { opacity:.5; filter:saturate(.35); }
+  .achievement-card .ach-icon { display:grid; place-items:center; width:38px; height:38px; border:2px solid var(--ink); border-radius:11px; background:var(--gold); color:var(--ink); font-size:1.25rem; box-shadow:0 3px 0 var(--ink); }
+  .achievement-card b { display:block; font-size:.82rem; line-height:1.2; }
+  .achievement-card small { display:block; color:#a7d3db; font-size:.7rem; line-height:1.25; margin-top:3px; }
+  .achievement-summary { color:#a7d3db; font-size:.8rem; }
+  .achievement-new { display:inline-flex; gap:6px; align-items:center; background:rgba(255,191,47,.13); border:1px solid var(--gold); border-radius:99px; color:#ffe3a0; font-weight:800; font-size:.72rem; padding:5px 9px; margin:4px 5px 4px 0; }
+  .achievement-new strong { font-size:1rem; }
+  .leader-row { min-height:38px; }
+  .front { min-height:112px; }
+  .btn-go,.btn-alt,.icon-btn,.starter,.hcard { touch-action:manipulation; }
+  .daily-content-note { margin-top:8px; color:#a7d3db; font-size:.76rem; }
+  .share-hint { width:100%; text-align:center; color:#a7d3db; font-size:.75rem; margin-top:4px; }
+  @media (max-width:600px) {
+    .onboarding-strip { grid-template-columns:1fr; gap:6px; }
+    .onboarding-step { padding:8px 10px; }
+    .community-item { grid-template-columns:minmax(0,1fr); }
+    .community-item .btn-alt { width:100%; }
+    .achievement-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .finalpod { gap:4px; }
+    .fp .step span { font-size:.67rem; }
+    .fp .step .led { min-width:0; }
+    .cardrow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stage { padding-left:10px; padding-right:10px; }
+    body.in-play .stage { padding-bottom:210px; }
+    .podiums { padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+    .toast { bottom:190px; max-width:calc(100vw - 24px); }
+  }
+  @media (max-width:370px) {
+    .cloud-status { max-width:48%; font-size:.64rem; }
+    .achievement-grid { grid-template-columns:1fr; }
+    .finalpod .av-wrap { width:68%; }
+    .fp .step b { font-size:1.1rem; }
+  }
   .community-deck-panel { margin-top:14px; }
   .community-deck-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
   .community-badge { flex:none; background:var(--gold); color:var(--ink); border:2px solid var(--ink); border-radius:7px; padding:3px 7px; font:800 .65rem var(--ui); letter-spacing:.04em; box-shadow:0 3px 0 var(--ink); }
@@ -416,6 +456,11 @@
       <h1>Plausible<br>Deniability</h1>
       <p>The daily game show where lying is the point.</p>
     </div>
+    <div class="onboarding-strip" aria-label="How the game works">
+      <div class="onboarding-step"><b>1</b><span>Write a believable lie</span></div>
+      <div class="onboarding-step"><b>2</b><span>Spot the one true fact</span></div>
+      <div class="onboarding-step"><b>3</b><span>Climb the daily leaderboard</span></div>
+    </div>
 
     <div class="panel profile" id="profile"></div>
 
@@ -432,6 +477,10 @@
       <div class="community-deck-head"><div><h2>Community deck</h2><p class="sub">Vote for a reviewed player-made prompt to appear in a future Community Show.</p></div><span class="community-badge">PLAYER MADE</span></div>
       <div id="community-deck-list" class="community-deck-list"><p class="sub">Loading community prompts…</p></div>
     </div>
+    <div class="panel achievement-panel" id="achievement-shelf">
+      <div class="community-deck-head"><div><h2>Your trophy case</h2><p class="achievement-summary" id="achievement-summary">Your best moments live here.</p></div><button class="btn-alt" id="achievements-btn" type="button">View all</button></div>
+      <div class="achievement-grid" id="achievement-preview"></div>
+    </div>
 
     <div class="row center lobby-actions">
       <button class="btn-go big" id="play-btn" type="button">Start today's show</button>
@@ -440,6 +489,7 @@
       <button class="btn-alt" id="how-btn" type="button">How to play</button>
       <button class="btn-alt" id="album-btn" type="button">Fact album</button>
       <button class="btn-alt" id="practice-btn" type="button">Practice show</button>
+      <button class="btn-alt" id="invite-btn" type="button">Challenge a friend</button>
     </div>
   </section>
 
@@ -497,6 +547,10 @@
     <div class="big-score"><span id="f-score">0</span><small>points tonight</small></div>
     <div class="marks" id="f-marks"></div>
     <div class="panel profile" id="f-profile"></div>
+    <div class="panel achievement-panel" id="f-achievement-panel">
+      <div class="community-deck-head"><div><h2>Tonight's achievements</h2><p class="achievement-summary" id="f-achievement-summary"></p></div><button class="btn-alt" id="f-achievements-btn" type="button">Trophy case</button></div>
+      <div class="achievement-grid" id="f-achievement-list"></div>
+    </div>
     <div class="panel">
       <h2>Cards from tonight's show</h2>
       <p class="sub" id="f-cards-sub"></p>
@@ -510,10 +564,11 @@
     </div>
     <div class="nextshow">Next show in<b class="countdown">--:--:--</b></div>
     <div class="row center">
-      <button class="btn-go" id="share-btn" type="button">Copy my result</button>
+      <button class="btn-go" id="share-btn" type="button">Share my result</button>
       <button class="btn-alt" id="f-album-btn" type="button">Fact album</button>
       <button class="btn-alt" id="f-practice-btn" type="button">Practice show</button>
       <button class="btn-alt" id="f-home-btn" type="button">Back to lobby</button>
+      <div class="share-hint">Post your result in the community and challenge someone to beat it.</div>
     </div>
   </section>
 
@@ -644,26 +699,30 @@ function normalizeCloudDailyRound(raw, index) {
   };
 }
 async function getDailyShow() {
-  // Devvit uses its server routes; until a daily-show endpoint is added there,
-  // it safely falls back to the built-in question bank.
-  if (!sb || devvitServerMode) return null;
   try {
-    const { data, error } = await sb.from("daily_shows").select("twist_id,rounds").eq("show_date", dateKey()).maybeSingle();
-    if (error) throw error;
+    let data = null;
+    if (devvitServerMode) {
+      const result = await devvitApi(`/api/daily/show?date=${dateKey()}`);
+      data = result.show || null;
+    } else if (sb) {
+      const result = await sb.from("daily_shows").select("twist_id,rounds").eq("show_date", dateKey()).maybeSingle();
+      if (result.error) throw result.error;
+      data = result.data;
+    }
     if (!data) return null;
     const sourceRounds = Array.isArray(data.rounds) ? data.rounds : (data.rounds && Array.isArray(data.rounds.rounds) ? data.rounds.rounds : null);
     if (!sourceRounds || sourceRounds.length !== ROUND_COUNT) {
-      console.warn("Today's daily_shows row must contain exactly four round objects; using the built-in bank instead.");
+      console.warn("Today's daily_shows row must contain exactly four round objects; using the rotating fallback deck instead.");
       return null;
     }
     const rounds = sourceRounds.map(normalizeCloudDailyRound);
     if (rounds.some(round => !round)) {
-      console.warn("Today's daily_shows row is missing a topic, true fact, or three valid bluffs; using the built-in bank instead.");
+      console.warn("Today's daily_shows row is missing a topic, true fact, or three valid bluffs; using the rotating fallback deck instead.");
       return null;
     }
     return { rounds, twist: TWISTS.find(twist => twist.id === data.twist_id) || todayTwist() };
   } catch (error) {
-    console.warn("Saved daily show unavailable; using the built-in question bank:", error.message);
+    console.warn("Saved daily show unavailable; using the rotating fallback deck:", error.message);
     return null;
   }
 }
@@ -742,29 +801,66 @@ async function fetchDailyLeaderboard(username=playerName(),score=null){
     return {rows:rows.slice(0,10),total:rows.length,percentile:rows.length&&Number.isFinite(Number(mine))?Math.round(below/rows.length*100):null};
   }catch(error){ console.warn("Leaderboard unavailable:",error.message); return null; }
 }
+function cloudProfilePayload(){
+  return {
+    totalXp:SAVE.xp, gamesPlayed:SAVE.played, bestScore:SAVE.best,
+    achievementIds:SAVE.achievements||[], totalFooled:SAVE.totalFooled||0,
+    totalBluffs:SAVE.totalBluffs||0, perfectRuns:SAVE.perfectRuns||0,
+    totalCorrect:SAVE.totalCorrect||0, dailyStreak:SAVE.streak||0,
+    bestStreak:SAVE.bestStreak||0, lastPlayedDate:SAVE.last||null,
+    communitySubmissions:SAVE.communitySubmissions||0
+  };
+}
+function mergeCloudProfile(data){
+  if(!data) return false;
+  SAVE.xp=Math.max(SAVE.xp,Number(data.total_xp)||0);
+  SAVE.played=Math.max(SAVE.played,Number(data.games_played)||0);
+  SAVE.best=Math.max(SAVE.best,Number(data.best_score)||0);
+  SAVE.totalFooled=Math.max(SAVE.totalFooled||0,Number(data.total_fooled)||0);
+  SAVE.totalBluffs=Math.max(SAVE.totalBluffs||0,Number(data.total_bluffs)||0);
+  SAVE.perfectRuns=Math.max(SAVE.perfectRuns||0,Number(data.perfect_runs)||0);
+  SAVE.totalCorrect=Math.max(SAVE.totalCorrect||0,Number(data.total_correct)||0);
+  SAVE.bestStreak=Math.max(SAVE.bestStreak||0,Number(data.best_streak)||0);
+  SAVE.communitySubmissions=Math.max(SAVE.communitySubmissions||0,Number(data.community_submissions)||0);
+  const cloudAchievements=Array.isArray(data.achievement_ids)?data.achievement_ids:[];
+  SAVE.achievements=[...new Set([...(SAVE.achievements||[]),...cloudAchievements])];
+  const cloudDate=data.last_played_date||null;
+  if(cloudDate && (!SAVE.last || cloudDate>SAVE.last)) { SAVE.last=cloudDate; SAVE.streak=Number(data.daily_streak)||0; }
+  else if(cloudDate && SAVE.last===cloudDate) SAVE.streak=Math.max(SAVE.streak||0,Number(data.daily_streak)||0);
+  persist(); return true;
+}
 async function syncPlayerProfile(){
-  if(devvitServerMode){ try{ await devvitApi("/api/player/profile",{method:"POST",body:{totalXp:SAVE.xp,gamesPlayed:SAVE.played,bestScore:SAVE.best}}); }catch(error){ console.warn("Cloud profile sync skipped:",error.message); } return; }
+  if(devvitServerMode){ try{ await devvitApi("/api/player/profile",{method:"POST",body:cloudProfilePayload()}); }catch(error){ console.warn("Cloud profile sync skipped:",error.message); } return; }
   if(!sb) return;
+  const extended={username:playerName(),total_xp:SAVE.xp,games_played:SAVE.played,best_score:SAVE.best,
+    achievement_ids:SAVE.achievements||[],total_fooled:SAVE.totalFooled||0,total_bluffs:SAVE.totalBluffs||0,
+    perfect_runs:SAVE.perfectRuns||0,total_correct:SAVE.totalCorrect||0,daily_streak:SAVE.streak||0,
+    best_streak:SAVE.bestStreak||0,last_played_date:SAVE.last,community_submissions:SAVE.communitySubmissions||0,
+    updated_at:new Date().toISOString()};
   try{
-    const {error}=await sb.from("player_profiles").upsert({username:playerName(),total_xp:SAVE.xp,games_played:SAVE.played,best_score:SAVE.best,updated_at:new Date().toISOString()},{onConflict:"username"});
-    if(error) throw error;
+    const result=await sb.from("player_profiles").upsert(extended,{onConflict:"username"});
+    if(result.error && ((result.error.code==="42703" || result.error.code==="PGRST204") || /column .* does not exist/i.test(result.error.message||""))) {
+      const fallback=await sb.from("player_profiles").upsert({username:playerName(),total_xp:SAVE.xp,games_played:SAVE.played,best_score:SAVE.best,updated_at:new Date().toISOString()},{onConflict:"username"});
+      if(fallback.error) throw fallback.error;
+      console.info("Profile core fields synced. Run the profile extension SQL to sync trophies and lifetime stats.");
+      return;
+    }
+    if(result.error) throw result.error;
   }catch(error){ console.warn("Cloud profile sync skipped:",error.message); }
 }
 async function loadCloudPlayerProfile(){
   if(devvitServerMode){
-    try{ const result=await devvitApi("/api/player/profile"); const data=result.profile; if(!data) return false; SAVE.xp=Math.max(SAVE.xp,Number(data.total_xp)||0); SAVE.played=Math.max(SAVE.played,Number(data.games_played)||0); SAVE.best=Math.max(SAVE.best,Number(data.best_score)||0); persist(); return true; }
+    try{ const result=await devvitApi("/api/player/profile"); return mergeCloudProfile(result.profile); }
     catch(error){ console.warn("Cloud profile download skipped:",error.message); return false; }
   }
   if(!sb) return false;
   try{
-    const {data,error}=await sb.from("player_profiles").select("total_xp,games_played,best_score").eq("username",playerName()).maybeSingle();
-    if(error) throw error;
-    if(!data) return false;
-    SAVE.xp=Math.max(SAVE.xp,Number(data.total_xp)||0);
-    SAVE.played=Math.max(SAVE.played,Number(data.games_played)||0);
-    SAVE.best=Math.max(SAVE.best,Number(data.best_score)||0);
-    persist();
-    return true;
+    let result=await sb.from("player_profiles").select("total_xp,games_played,best_score,achievement_ids,total_fooled,total_bluffs,perfect_runs,total_correct,daily_streak,best_streak,last_played_date,community_submissions").eq("username",playerName()).maybeSingle();
+    if(result.error && ((result.error.code==="42703" || result.error.code==="PGRST204") || /column .* does not exist/i.test(result.error.message||""))) {
+      result=await sb.from("player_profiles").select("total_xp,games_played,best_score").eq("username",playerName()).maybeSingle();
+    }
+    if(result.error) throw result.error;
+    return mergeCloudProfile(result.data);
   }catch(error){ console.warn("Cloud profile download skipped:",error.message); return false; }
 }
 async function getFeaturedCommunityPrompt(){
@@ -1022,6 +1118,69 @@ const TWISTS = [
   { id:"loaded",  name:"Loaded hand",    desc:"You get a fourth power card today.",                                      vote:25, truth:1000, wrong:0,   fool:300, speed:300, hand:4, gull:0 }
 ];
 const TITLES = [[0,"Fib Rookie"],[150,"Tall Taler"],[400,"Smooth Talker"],[800,"Silver Tongue"],[1400,"Master of Spin"],[2200,"Con Artist"],[3200,"Grand Deceiver"],[4500,"Legend of Lies"]];
+const ACHIEVEMENTS = [
+  {id:"first-show",icon:"🎬",title:"Curtain Up",desc:"Complete your first daily show."},
+  {id:"perfect-show",icon:"🧠",title:"Perfect Detective",desc:"Find the true fact in all four rounds."},
+  {id:"master-manipulator",icon:"🎭",title:"Master Manipulator",desc:"Fool at least two rivals in back-to-back rounds."},
+  {id:"silver-tongue",icon:"🗣️",title:"Silver Tongue",desc:"Fool five rivals in one daily show."},
+  {id:"quick-draw",icon:"⚡",title:"Quick Draw",desc:"Win three rounds with at least 70% of the vote timer left."},
+  {id:"double-trouble",icon:"🎲",title:"Double Trouble",desc:"Win a round after playing Double Down."},
+  {id:"collector-10",icon:"🃏",title:"Collector",desc:"Discover ten different true-fact cards."},
+  {id:"three-day-streak",icon:"🔥",title:"Back Again",desc:"Play daily shows three days in a row."},
+  {id:"seven-day-streak",icon:"📅",title:"Weekly Regular",desc:"Play daily shows seven days in a row."},
+  {id:"community-creator",icon:"✍️",title:"Community Creator",desc:"Submit your first prompt for review."},
+  {id:"ten-shows",icon:"🎤",title:"Regular Guest",desc:"Complete ten daily shows."},
+  {id:"big-score",icon:"🏆",title:"Big Score",desc:"Score at least 6,000 points in a daily show."}
+];
+function achievementById(id){return ACHIEVEMENTS.find(a=>a.id===id)||null;}
+function unlockAchievement(id){
+  if(!achievementById(id)) return false;
+  if(!Array.isArray(SAVE.achievements)) SAVE.achievements=[];
+  if(SAVE.achievements.includes(id)) return false;
+  SAVE.achievements.push(id); return true;
+}
+function achievementCardHtml(a, unlocked){
+  return `<div class="achievement-card ${unlocked?"":"locked"}"><span class="ach-icon">${unlocked?a.icon:"🔒"}</span><div><b>${esc(a.title)}</b><small>${unlocked?a.desc:"Not unlocked yet · "+a.desc}</small></div></div>`;
+}
+function achievementPreviewHtml(limit=4){
+  const owned=ACHIEVEMENTS.filter(a=>SAVE.achievements.includes(a.id));
+  const list=(owned.length?owned:ACHIEVEMENTS).slice(-limit);
+  return list.map(a=>achievementCardHtml(a,true)).join("") || ACHIEVEMENTS.slice(0,limit).map(a=>achievementCardHtml(a,false)).join("");
+}
+function renderAchievementShelf(){
+  const summary=$("achievement-summary"),preview=$("achievement-preview");
+  if(summary) summary.textContent=`${SAVE.achievements.length} of ${ACHIEVEMENTS.length} achievements unlocked · ${SAVE.played} daily shows completed`;
+  if(preview){ const owned=ACHIEVEMENTS.filter(a=>SAVE.achievements.includes(a.id)); preview.innerHTML=owned.length?owned.slice(-4).reverse().map(a=>achievementCardHtml(a,true)).join(""):ACHIEVEMENTS.slice(0,4).map(a=>achievementCardHtml(a,false)).join(""); }
+}
+function openAchievements(){
+  const owned=SAVE.achievements||[];
+  openModal(`<h3>Your trophy case</h3><p>${owned.length} of ${ACHIEVEMENTS.length} badges earned. Keep playing daily shows to unlock the rest.</p><div class="achievement-grid">${ACHIEVEMENTS.map(a=>achievementCardHtml(a,owned.includes(a.id))).join("")}</div><div class="row" style="margin-top:15px"><button class="btn-go" id="ach-close" type="button">Back to the show</button></div>`);
+  $("ach-close").onclick=closeModal;
+}
+function evaluateRunAchievements(winsNow){
+  const before=new Set(SAVE.achievements||[]);
+  if(SAVE.played>=1) unlockAchievement("first-show");
+  if(winsNow===ROUND_COUNT) unlockAchievement("perfect-show");
+  if(G.bestBluffStreak>=2) unlockAchievement("master-manipulator");
+  if(G.fooled>=5) unlockAchievement("silver-tongue");
+  if(G.quickWins>=3) unlockAchievement("quick-draw");
+  if(G.doubledWin) unlockAchievement("double-trouble");
+  if(Object.keys(SAVE.album).length>=10) unlockAchievement("collector-10");
+  if(SAVE.streak>=3) unlockAchievement("three-day-streak");
+  if(SAVE.streak>=7) unlockAchievement("seven-day-streak");
+  if(SAVE.played>=10) unlockAchievement("ten-shows");
+  if(G.score>=6000) unlockAchievement("big-score");
+  return (SAVE.achievements||[]).filter(id=>!before.has(id));
+}
+function renderFinalAchievements(res,replay=false){
+  const fresh=(replay?[]:(res.unlocked||[])).map(achievementById).filter(Boolean);
+  const list=$("f-achievement-list"),summary=$("f-achievement-summary");
+  if(summary) summary.textContent=fresh.length?`${fresh.length} new badge${fresh.length===1?"":"s"} unlocked tonight.`:`${SAVE.achievements.length} of ${ACHIEVEMENTS.length} total badges unlocked.`;
+  if(list){
+    if(fresh.length) list.innerHTML=fresh.map(a=>achievementCardHtml(a,true)).join("");
+    else { const earned=ACHIEVEMENTS.filter(a=>SAVE.achievements.includes(a.id)).slice(-4).reverse(); list.innerHTML=earned.length?earned.map(a=>achievementCardHtml(a,true)).join(""):ACHIEVEMENTS.slice(0,4).map(a=>achievementCardHtml(a,false)).join(""); }
+  }
+}
 
 const ROUND_COUNT = 4, WRITE_SECONDS = 35, PTS_STREAK = 250, DOUBLE_PENALTY = 500, MIN_LIE = 20;
 const STARTERS = ["In 19__, researchers at ", "The name comes from the Latin ", "A 19__ study found that ", "It was first built to "];
@@ -1053,7 +1212,12 @@ function clearPending(){pending.forEach(clearTimeout);pending=[];}
    SAVE DATA
    =================================================================== */
 const SAVE_KEY = "pd2_save";
-let SAVE = Object.assign({streak:0,best:0,played:0,last:null,days:{},album:{},xp:0,seenHelp:false,sound:true}, safeGet(SAVE_KEY)||{});
+let SAVE = Object.assign({streak:0,bestStreak:0,best:0,played:0,last:null,days:{},album:{},xp:0,seenHelp:false,sound:true,
+  achievements:[],totalFooled:0,totalBluffs:0,perfectRuns:0,totalCorrect:0,communitySubmissions:0}, safeGet(SAVE_KEY)||{});
+SAVE.achievements=Array.isArray(SAVE.achievements)?SAVE.achievements:[];
+["streak","bestStreak","best","played","xp","totalFooled","totalBluffs","perfectRuns","totalCorrect","communitySubmissions"].forEach(k=>SAVE[k]=Math.max(0,Number(SAVE[k])||0));
+SAVE.days=SAVE.days&&typeof SAVE.days==="object"?SAVE.days:{};
+SAVE.album=SAVE.album&&typeof SAVE.album==="object"?SAVE.album:{};
 const persist = () => safeSet(SAVE_KEY, SAVE);
 function levelInfo(xp){
   let i=0; for(let k=0;k<TITLES.length;k++){ if(xp>=TITLES[k][0]) i=k; }
@@ -1252,7 +1416,7 @@ function profileHtml(){
   const got=Object.keys(SAVE.album).length;
   return `<div class="lvl">${L.level}</div>
     <div><b>${L.title}</b><div class="xpbar"><i style="width:${L.pct}%"></i></div><div class="sub" style="font-size:.78rem;margin-top:3px;">${L.toNext?fmt(L.toNext)+" XP to the next title":"Top title reached"}</div></div>
-    <div class="row" style="gap:16px;"><div class="pstat"><b>${flame}${SAVE.streak}</b><span>day streak</span></div><div class="pstat"><b>${got}/${BANK.length}</b><span>cards found</span></div></div>`;
+    <div class="row" style="gap:16px;"><div class="pstat"><b>${flame}${SAVE.streak}</b><span>day streak</span></div><div class="pstat"><b>${got}/${BANK.length}</b><span>cards found</span></div><div class="pstat"><b>${SAVE.achievements.length}/${ACHIEVEMENTS.length}</b><span>badges</span></div></div>`;
 }
 function renderLobby(){
   const t=todayTwist(), played=SAVE.days[dateKey()];
@@ -1262,10 +1426,13 @@ function renderLobby(){
   $("show-panel").innerHTML = `<h2>Tonight's show, ${esc(date)}</h2>
     ${played?`<div class="done-banner">You scored ${fmt(played.score)} tonight and finished ${ordinal(played.rank)}. Come back tomorrow for a new show.</div>`:""}
     <div class="twist"><div><b>Today's twist: ${t.name}.</b><br>${t.desc}</div></div>
-    <div class="sub">${ROUND_COUNT} rounds. The last one is the Jackpot and pays double.</div>
+    <div class="sub">${ROUND_COUNT} rounds · about 3 minutes · the last round is the Jackpot and pays double.</div>
+    <div class="daily-tag">✦ DAILY LINEUP #${dailyRotationNumber(dateKey()).toLocaleString("en-US")}</div>
+    <div class="daily-content-note">Your daily fallback deck rotates through ${BANK.length} fact cards with ${Math.round((BANK.length*(BANK.length-1)*(BANK.length-2)*(BANK.length-3))/24).toLocaleString("en-US")} possible four-card combinations. A saved Supabase show takes priority.</div>
     <div class="deck">${Array.from({length:ROUND_COUNT},(_,i)=>`<div class="back ${i===ROUND_COUNT-1?"jp":""}">${i===ROUND_COUNT-1?"x2":"?"}</div>`).join("")}</div>
     <div class="sub" style="margin-top:12px;">Your hand for today:</div>${miniHand(hand)}`;
   $("cast").innerHTML = BOTS.map((b,i)=>`<div class="castm"><div class="av-wrap">${avatar(b.id,i*.7)}</div><b style="color:${b.color}">${b.short}</b><span>${b.tag}</span></div>`).join("");
+  renderAchievementShelf();
   $("play-btn").textContent = played ? "See tonight's results" : "Start today's show";
   showScreen("lobby");
 }
@@ -1274,12 +1441,35 @@ function renderLobby(){
    GAME STATE
    =================================================================== */
 let G=null;
+let DAILY_COMBINATIONS=null;
+function dailyFallbackLineup(dayString){
+  if(!DAILY_COMBINATIONS){
+    DAILY_COMBINATIONS=[];
+    for(let a=0;a<BANK.length-3;a++) for(let b=a+1;b<BANK.length-2;b++)
+      for(let c=b+1;c<BANK.length-1;c++) for(let d=c+1;d<BANK.length;d++) DAILY_COMBINATIONS.push([a,b,c,d]);
+  }
+  const day=new Date(`${dayString}T12:00:00`);
+  const base=new Date("2026-01-01T12:00:00");
+  const dayNo=Math.floor((Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())-Date.UTC(base.getFullYear(),base.getMonth(),base.getDate()))/86400000);
+  let stride=7919%DAILY_COMBINATIONS.length;
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  while(gcd(stride,DAILY_COMBINATIONS.length)!==1) stride=(stride+1)%DAILY_COMBINATIONS.length||1;
+  const idx=((dayNo*stride)%DAILY_COMBINATIONS.length+DAILY_COMBINATIONS.length)%DAILY_COMBINATIONS.length;
+  const ordered=shuffle(DAILY_COMBINATIONS[idx],mulberry32(seedFrom("daily-order:"+dayString)));
+  return ordered.map(i=>BANK[i]);
+}
+function dailyRotationNumber(dayString){
+  const day=new Date(`${dayString}T12:00:00`),base=new Date("2026-01-01T12:00:00");
+  return Math.max(1,Math.floor((Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())-Date.UTC(base.getFullYear(),base.getMonth(),base.getDate()))/86400000)+1);
+}
 function buildRounds(seedStr, mode, featuredPrompt=null, cloudRounds=null){
   const r=mulberry32(seedFrom(seedStr));
   let pool=BANK.map(b=>b);
   if(mode==="practice"){
     const shuf=shuffle(pool); const unseen=shuf.filter(b=>!SAVE.album[b.id]), seen=shuf.filter(b=>SAVE.album[b.id]);
     pool=[...unseen,...seen];
+  } else if(mode==="daily") {
+    pool=dailyFallbackLineup(seedStr);
   } else pool=shuffle(pool,r);
   const rounds=(mode==="daily" && Array.isArray(cloudRounds) && cloudRounds.length===ROUND_COUNT)
     ? cloudRounds.map((it,i)=>({...it,_i:i,cloudDaily:true}))
@@ -1299,7 +1489,7 @@ function newGame(mode, featuredPrompt=null, dailyShow=null){
   G = { mode, twist, cloudShow:!!(mode==="daily" && dailyShow && dailyShow.rounds), rounds:buildRounds(mode==="daily"?dateKey():"p"+Date.now(), mode, featuredPrompt, dailyShow&&dailyShow.rounds), r:0, score:0, marks:[], combo:0, bluffStreak:0,
         bot:{sam:0,gus:0,fox:0}, hand:handIds.map(id=>({id,used:false})),
         userBluff:"", options:[], phase:"", usedTool:false, armedDouble:false, shield:false, horn:false, eliminated:[],
-        fooled:0, doubledWin:false, quickWin:false, found:[], settled:false, botPicks:{} };
+        fooled:0, bluffsWritten:0, bestBluffStreak:0, quickWins:0, doubledWin:false, quickWin:false, found:[], settled:false, finished:false, botPicks:{} };
 }
 
 function onPlay(){
@@ -1431,6 +1621,7 @@ async function lockBluff(skip, auto=false){
   G.lockingBluff=true;
   stopClock(); clearPending(); SFX.lock();
   G.userBluff = skip ? "" : text;
+  if(G.userBluff) G.bluffsWritten++;
   setStatus("you", G.userBluff?"ready":"skipped"); setMood("you","idle");
   if(G.userBluff && G.mode==="daily") await uploadUserBluff(G.r,playerName(),G.userBluff);
   if(!G) return;
@@ -1529,7 +1720,7 @@ function settle(pickId){
     if(G.combo>=1){ const cb=PTS_STREAK*Math.min(G.combo,3); rows.push(["Combo bonus",cb]); sub+=cb; }
     if(mult>1){ rows.push(["Jackpot round x2",sub]); sub*=2; }
     if(G.armedDouble){ rows.push(["Double Down x2",sub]); sub*=2; G.doubledWin=true; }
-    youTruth=sub; if(leftSec>=T.vote*.7) G.quickWin=true;
+    youTruth=sub; if(leftSec>=T.vote*.7){ G.quickWin=true; G.quickWins=(G.quickWins||0)+1; }
   } else {
     rows.push([picked?"Fell for a lie":"Ran out of time",0]); let loss=0;
     if(T.wrong){ loss+=T.wrong; rows.push(["High stakes penalty",-T.wrong]); }
@@ -1545,9 +1736,11 @@ function settle(pickId){
   } else rows.push(["Your lie (skipped)",0]);
   const consecutiveBluff=!!G.userBluff && foolCount>=2;
   G.bluffStreak=consecutiveBluff ? G.bluffStreak+1 : 0;
+  G.bestBluffStreak=Math.max(G.bestBluffStreak||0,G.bluffStreak);
   if(G.bluffStreak>=2 && youFool>0){
     const manipMultiplier=Math.min(3,1+(G.bluffStreak-1)*.5), bonus=Math.round(youFool*(manipMultiplier-1));
-    rows.push([`Master Manipulator x${manipMultiplier.toFixed(1)}`,bonus]); youFool+=bonus;
+    rows.push([`🎭 Master Manipulator x${manipMultiplier.toFixed(1)}`,bonus]); youFool+=bonus;
+    toast(`Master Manipulator! Bluff streak x${G.bluffStreak}`); SFX.fanfare();
   }
   if(correct) flips["real"].push({who:"you",amt:youTruth}); else if(youTruth<0) flips["real"].push({who:"you",amt:youTruth});
   const before=G.score; G.score=Math.max(0,G.score+youTruth+youFool); G.fooled+=foolCount;
@@ -1631,18 +1824,34 @@ function standings(){
     .sort((a,b)=>b.score-a.score||(b.you?1:0)-(a.you?1:0));
 }
 function finishGame(){
+  if(!G || G.finished) return;
+  G.finished=true;
   clearPending(); stopClock();
   const list=standings(), rank=list.findIndex(p=>p.you)+1;
   const winsNow=G.marks.filter(m=>m==="win").length;
-  const xpGain=(G.mode==="daily"?25:12)+(winsNow*20)+Math.round(Math.max(0,G.score)/80)+(G.fooled*10);
+  // Daily games grant full progression. Practice still grants a small amount,
+  // so it teaches the game without becoming the fastest XP farming route.
+  const dailyXp=25+(winsNow*20)+Math.round(Math.max(0,G.score)/80)+(G.fooled*10);
+  const practiceXp=Math.min(8,3+winsNow+Math.floor(G.fooled/2));
+  const xpGain=G.mode==="daily"?dailyXp:practiceXp;
   const before=levelInfo(SAVE.xp); SAVE.xp+=xpGain; const after=levelInfo(SAVE.xp);
-  const res={score:G.score,marks:G.marks,rank,total:list.length,standings:list.map(p=>({id:p.id,short:p.short,color:p.color,score:p.score,you:!!p.you})),
-    twist:G.twist.name,cards:G.found,cloudShow:!!G.cloudShow,mode:G.mode,fooled:G.fooled,xpGain,lvBefore:before.level,lvAfter:after.level,pctBefore:before.pct,date:dateKey()};
   if(G.mode==="daily"){
     const y=new Date(); y.setDate(y.getDate()-1);
-    SAVE.streak = SAVE.last===dateKey(y) ? SAVE.streak+1 : 1; SAVE.last=dateKey(); SAVE.played+=1; SAVE.best=Math.max(SAVE.best,G.score);
-    SAVE.days[dateKey()]=res;
+    SAVE.streak = SAVE.last===dateKey(y) ? SAVE.streak+1 : 1;
+    SAVE.last=dateKey(); SAVE.played+=1; SAVE.best=Math.max(SAVE.best,G.score);
+    SAVE.bestStreak=Math.max(SAVE.bestStreak||0,SAVE.streak);
+    SAVE.totalFooled=(SAVE.totalFooled||0)+G.fooled;
+    SAVE.totalBluffs=(SAVE.totalBluffs||0)+G.bluffsWritten;
+    SAVE.totalCorrect=(SAVE.totalCorrect||0)+winsNow;
+    if(winsNow===ROUND_COUNT) SAVE.perfectRuns=(SAVE.perfectRuns||0)+1;
   }
+  const res={score:G.score,marks:G.marks,rank,total:list.length,standings:list.map(p=>({id:p.id,short:p.short,color:p.color,score:p.score,you:!!p.you})),
+    twist:G.twist.name,cards:G.found,cloudShow:!!G.cloudShow,mode:G.mode,fooled:G.fooled,bluffsWritten:G.bluffsWritten,
+    bestBluffStreak:G.bestBluffStreak,quickWins:G.quickWins,xpGain,lvBefore:before.level,lvAfter:after.level,pctBefore:before.pct,date:dateKey()};
+  if(G.mode==="daily"){
+    res.unlocked=evaluateRunAchievements(winsNow);
+    SAVE.days[dateKey()]=res;
+  } else res.unlocked=[];
   persist();
   curtainTo(()=>showFinal(res,false));
   syncPlayerProfile();
@@ -1681,6 +1890,7 @@ function showFinal(res, replay){
   $("f-profile").innerHTML = `<div class="lvl">${L.level}</div><div><b>${L.title}${lvup}</b><div class="xpbar"><i style="width:${replay?L.pct:res.pctBefore||0}%"></i></div><div class="sub" style="font-size:.78rem;margin-top:3px;">${replay?"":"+"+fmt(res.xpGain||0)+" XP tonight. "}${L.toNext?fmt(L.toNext)+" XP to the next title.":""}</div></div>
     <div class="pstat"><b>${SAVE.streak}</b><span>day streak</span></div>`;
   if(!replay) setTimeout(()=>{ const f=document.querySelector("#f-profile .xpbar i"); if(f) f.style.width=L.pct+"%"; },300);
+  renderFinalAchievements(res,replay);
   const cards=(res.cards||[]);
   $("f-cards-sub").textContent = cards.length ? `You found ${cards.length} real fact${cards.length===1?"":"s"}. Foil cards are for answers in the first 30% of the clock.` : (res.cloudShow ? "Today's four questions were loaded from your saved Supabase daily show." : "You didn't find a real fact tonight. Tomorrow's show has new ones.");
   $("f-cards").innerHTML = cards.map(c=>{ const it=BANK.find(b=>b.id===c.id); return collectCardHtml(it,{isNew:c.isNew&&!replay,foil:c.foil,btn:true}); }).join("");
@@ -1694,12 +1904,28 @@ function nextShowStr(){ const n=new Date(), m=new Date(n.getFullYear(),n.getMont
 function updateCountdown(){ qsa(".countdown").forEach(e=>e.textContent=nextShowStr()); }
 setInterval(updateCountdown,1000);
 
-function shareResult(){
+async function shareResult(){
   const r=lastRes; if(!r) return;
   const label=r.mode==="daily"||!r.mode ? new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}) : "Practice";
-  const text=`Plausible Deniability, ${label}\n${r.marks.map(m=>m==="win"?"🟩":"🟥").join("")} ${fmt(r.score)} pts, ${ordinal(r.rank)} of ${r.total}\nToday's twist: ${r.twist}. Can you find the true one?`;
-  const ok=()=>toast("Copied. Paste it in the comments."), fb=()=>{ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");ok();}catch(e){toast("Couldn't copy. Select the text by hand.");} ta.remove(); };
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(fb); else fb();
+  const badgeLine=(r.unlocked||[]).map(id=>achievementById(id)).filter(Boolean).map(a=>a.icon+" "+a.title).join(" · ");
+  const text=`🎪 PLAUSIBLE DENIABILITY · ${label}\n${r.marks.map(m=>m==="win"?"🟩":"🟥").join("")}\n${fmt(r.score)} points · ${ordinal(r.rank)} of ${r.total} contestants\nTwist: ${r.twist} · Fooled ${r.fooled||0} rivals\n${badgeLine?"New badges: "+badgeLine+"\n":""}Can you beat my score? Play today's show!`;
+  const url=location.href.split("#")[0];
+  if(navigator.share){
+    try{ await navigator.share({title:"Plausible Deniability results",text,url}); toast("Thanks for sharing the show!"); return; }
+    catch(error){ if(error&&error.name==="AbortError") return; }
+  }
+  const payload=text+"\n"+url;
+  const ok=()=>toast("Result copied. Paste it into your Reddit discussion!");
+  const fb=()=>{ const ta=document.createElement("textarea"); ta.value=payload; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");ok();}catch(e){toast("Couldn't copy. Please select the result manually.");} ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(payload).then(ok).catch(fb); else fb();
+}
+async function inviteFriend(){
+  const url=location.href.split("#")[0];
+  const text="I just played Plausible Deniability — the daily game show where you write lies and try to spot the truth. Can you beat my score?";
+  if(navigator.share){try{await navigator.share({title:"Play Plausible Deniability",text,url});return;}catch(error){if(error&&error.name==="AbortError")return;}}
+  const payload=text+"\n"+url;
+  try{await navigator.clipboard.writeText(payload);toast("Challenge link copied. Send it to a friend!");}
+  catch(_){toast("Copy the page address and challenge a friend!");}
 }
 
 /* ===================================================================
@@ -1736,7 +1962,13 @@ function openCommunitySubmit(){
     if(topic.length<3||fact.length<25||lie.length<25){ status.textContent="Add a topic and make both statements at least 25 characters."; return; }
     if(fact.toLowerCase()===lie.toLowerCase()){ status.textContent="The true fact and lie need to be different."; return; }
     send.disabled=true; send.textContent="Submitting…";
-    try{ await submitCommunityPrompt(topic,fact,lie); closeModal(); $("community-submit-status").textContent="Submitted for review. Approved prompts can be featured in a Friday Community Show."; toast("Community prompt submitted!"); }
+    try{
+      await submitCommunityPrompt(topic,fact,lie);
+      SAVE.communitySubmissions=(SAVE.communitySubmissions||0)+1;
+      const newBadge=unlockAchievement("community-creator"); persist(); await syncPlayerProfile();
+      closeModal(); $("community-submit-status").textContent="Submitted for review. Approved prompts can be featured in a Friday Community Show.";
+      renderAchievementShelf(); toast(newBadge?"Community Creator badge unlocked!":"Community prompt submitted!");
+    }
     catch(error){ status.textContent=error.message||"Could not submit this prompt."; send.disabled=false; send.textContent="Try again"; }
   };
 }
@@ -1748,6 +1980,9 @@ $("play-btn").addEventListener("click",onPlay);
 $("how-btn").addEventListener("click",()=>{ ac(); SFX.click(); openHelp(); });
 $("help-btn").addEventListener("click",()=>{ ac(); SFX.click(); openHelp(); });
 $("album-btn").addEventListener("click",()=>{ ac(); SFX.click(); openAlbum("lobby"); });
+$("achievements-btn").addEventListener("click",()=>{ ac(); SFX.click(); openAchievements(); });
+$("f-achievements-btn").addEventListener("click",()=>{ SFX.click(); openAchievements(); });
+$("invite-btn").addEventListener("click",inviteFriend);
 $("practice-btn").addEventListener("click",()=>{ ac(); SFX.click(); startGame("practice"); });
 $("f-practice-btn").addEventListener("click",()=>{ SFX.click(); startGame("practice"); });
 $("f-album-btn").addEventListener("click",()=>{ SFX.click(); openAlbum("final"); });
@@ -1792,7 +2027,7 @@ devvitIdentityPromise=loadDevvitIdentity().then(async()=>{
   setCloudStatus("Cloud setup incomplete · local play enabled", "warning");
   loadCommunityDeck();
 });
-if(!SAVE.seenHelp) setTimeout(openHelp,600);
+if(!SAVE.seenHelp && SAVE.played===0) setTimeout(openHelp,900);
 </script>
 </body>
 </html>

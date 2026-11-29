@@ -32,6 +32,10 @@
 
   /* top controls */
   .topbar { display:flex; justify-content:flex-end; gap:8px; margin-bottom:4px; }
+  .cloud-status { align-self:center; margin-right:auto; max-width:58%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:5px 10px; border:1px solid var(--panel-line); border-radius:99px; background:rgba(8,48,58,.88); color:#a7d3db; font:700 .72rem var(--ui); }
+  .cloud-status[data-state="connected"] { color:#8df0b1; border-color:#1fa85a; }
+  .cloud-status[data-state="warning"] { color:#ffdc8a; border-color:#c98a00; }
+  .cloud-status[data-state="offline"] { color:#ff9b8a; border-color:#ef4a2e; }
   .icon-btn { width:38px; height:38px; border-radius:50%; background:var(--panel); border:2px solid var(--panel-line); display:grid; place-items:center; font:700 17px var(--ui); color:var(--paper); }
   .icon-btn:hover { background:var(--teal-l); }
   .icon-btn svg { width:19px; height:19px; }
@@ -291,6 +295,60 @@
   #confetti { position:fixed; inset:0; pointer-events:none; z-index:45; }
   .shake { animation:shake .45s; }
 
+
+  /* ---------- 3D show polish + community systems ---------- */
+  .sign { isolation:isolate; overflow:hidden; }
+  .sign h1,.sign p,.sign .bulbs { position:relative; z-index:2; }
+  .hero-3d { position:absolute; inset:0; z-index:1; perspective:800px; pointer-events:none; }
+  .hero-orb { position:absolute; width:126px; height:126px; border-radius:50%; right:9%; top:18%; background:radial-gradient(circle at 30% 28%,#fff8c6 0 3%,#ffbf2f 17%,#ef7b35 48%,#8b2d52 72%,#3a245d 100%); box-shadow:inset -15px -18px 26px rgba(15,20,48,.35),0 14px 30px rgba(0,0,0,.3); transform:translateZ(55px); animation:orbFloat 5s ease-in-out infinite; opacity:.9; }
+  .hero-ring { position:absolute; width:170px; height:56px; border:7px solid rgba(255,248,232,.72); border-radius:50%; right:4%; top:31%; transform:rotate(-27deg) rotateX(58deg); box-shadow:0 0 0 3px rgba(26,23,48,.28),0 0 22px rgba(255,191,47,.55); animation:ringFloat 6s ease-in-out infinite; }
+  .cube3d { position:absolute; width:42px; height:42px; left:9%; top:29%; transform-style:preserve-3d; transform:rotateX(-24deg) rotateY(38deg); animation:cubeSpin 9s linear infinite; }
+  .cube-face { position:absolute; inset:0; width:42px; height:42px; border:2px solid rgba(26,23,48,.9); background:linear-gradient(145deg,#6de0d0,#13697a); opacity:.94; }
+  .cube-face.cube-front { transform:translateZ(21px); }
+  .cube-face.cube-back { transform:rotateY(180deg) translateZ(21px); background:linear-gradient(145deg,#ffbf2f,#d66b2c); }
+  .cube-face.cube-right { transform:rotateY(90deg) translateZ(21px); background:linear-gradient(145deg,#ff8f3d,#b3322c); }
+  .cube-face.cube-left { transform:rotateY(-90deg) translateZ(21px); background:linear-gradient(145deg,#b88aff,#6246a6); }
+  .cube-face.cube-top { transform:rotateX(90deg) translateZ(21px); background:linear-gradient(145deg,#fff4be,#ffbf2f); }
+  .cube-face.cube-bottom { transform:rotateX(-90deg) translateZ(21px); background:linear-gradient(145deg,#176d7e,#06323b); }
+  .coin3d { position:absolute; width:44px; height:44px; left:17%; bottom:19%; border:4px solid #8e5d00; border-radius:50%; display:grid; place-items:center; color:#5d3b00; font:800 1.4rem var(--ui); background:radial-gradient(circle at 32% 28%,#fff3a8,#ffbf2f 55%,#bf7700); box-shadow:inset 0 0 0 3px rgba(255,248,232,.55),0 7px 0 rgba(26,23,48,.45); transform-style:preserve-3d; animation:coinSpin 4.8s ease-in-out infinite; }
+  .coin3d span { text-shadow:1px 2px rgba(255,255,255,.6); }
+  .hero-spark { position:absolute; color:#fff5bc; text-shadow:0 0 12px #ffbf2f; font-size:1.7rem; }
+  .spark-a { left:28%; top:18%; animation:sparkFloat 3.5s ease-in-out infinite; }
+  .spark-b { right:29%; bottom:13%; animation:sparkFloat 4.5s ease-in-out infinite reverse; }
+  .community-deck-panel { margin-top:14px; }
+  .community-deck-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .community-badge { flex:none; background:var(--gold); color:var(--ink); border:2px solid var(--ink); border-radius:7px; padding:3px 7px; font:800 .65rem var(--ui); letter-spacing:.04em; box-shadow:0 3px 0 var(--ink); }
+  .community-deck-list { display:grid; gap:8px; margin-top:12px; }
+  .community-item { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; border:2px solid var(--panel-line); border-radius:11px; padding:10px; background:rgba(255,255,255,.045); }
+  .community-item b { display:block; font-size:.94rem; }
+  .community-item small { display:block; color:#a7d3db; margin-top:2px; }
+  .community-item .btn-alt { padding:7px 12px; font-size:.78rem; }
+  .community-rank { border:2px solid var(--gold); border-radius:11px; background:rgba(255,191,47,.1); padding:11px 13px; margin:12px 0; font-weight:800; }
+  .daily-leaderboard { display:grid; gap:6px; }
+  .leader-row { display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:9px; align-items:center; border-radius:9px; padding:7px 10px; background:rgba(255,255,255,.055); }
+  .leader-row.me { outline:2px solid var(--gold); background:rgba(255,191,47,.12); }
+  .leader-row .place { color:var(--gold); font-weight:800; }
+  .leader-row .player { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; }
+  .leader-row .points { font-variant-numeric:tabular-nums; font-weight:800; }
+  .community-submit-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+  .community-submit-row .sub { flex:1; min-width:180px; font-size:.8rem; }
+  .crowd-insight { margin:10px 0 12px; padding:10px 12px; border:2px solid #55b9c8; border-radius:11px; background:linear-gradient(110deg,rgba(19,105,122,.6),rgba(8,48,58,.9)); font-size:.9rem; }
+  .crowd-insight b { color:var(--gold); }
+  .crowd-meter { height:9px; margin-top:7px; background:#04222a; border:1px solid rgba(255,255,255,.15); border-radius:99px; overflow:hidden; }
+  .crowd-meter i { display:block; height:100%; background:linear-gradient(90deg,#ef4a2e,#ffbf2f,#46c47a); border-radius:99px; }
+  .daily-community-panel { margin-top:14px; }
+  .topic-ticket.community-ticket { border-color:var(--gold); box-shadow:0 5px 0 var(--ink),0 0 0 3px rgba(255,191,47,.25); }
+  .topic-ticket .community-author { display:block; flex-basis:100%; color:#8f3b1e; font-size:.78rem; font-weight:800; margin-top:-6px; }
+  .fcard .front .ghost-tag { position:absolute; right:9px; bottom:8px; background:#e5d5ff; border:2px solid var(--ink); border-radius:7px; color:#33215e; padding:1px 6px; font:800 .65rem var(--ui); }
+  .community-form-label { display:block; font-weight:800; font-size:.86rem; margin:10px 0 5px; }
+  .community-form-input { width:100%; border:2px solid var(--ink); border-radius:9px; background:#fffdf4; color:var(--ink); padding:10px; font:500 .94rem var(--ui); }
+  .community-form-text { width:100%; min-height:82px; resize:vertical; border:2px solid var(--ink); border-radius:9px; background:#fffdf4; color:var(--ink); padding:10px; font:500 .94rem/1.4 var(--ui); }
+  @keyframes orbFloat { 0%,100%{transform:translate3d(0,0,55px)} 50%{transform:translate3d(-8px,-13px,75px)} }
+  @keyframes ringFloat { 0%,100%{transform:rotate(-27deg) rotateX(58deg) translateY(0)} 50%{transform:rotate(-16deg) rotateX(58deg) translateY(-10px)} }
+  @keyframes cubeSpin { from{transform:rotateX(-24deg) rotateY(0)} to{transform:rotateX(336deg) rotateY(360deg)} }
+  @keyframes coinSpin { 0%,100%{transform:rotateY(-18deg) rotateX(8deg)} 50%{transform:rotateY(198deg) rotateX(8deg)} }
+  @keyframes sparkFloat { 0%,100%{transform:translateY(0) rotate(0);opacity:.7} 50%{transform:translateY(-10px) rotate(20deg);opacity:1} }
+
   @keyframes spin { to { transform:rotate(360deg); } }
   @keyframes bulb { 0%{opacity:1} 50%{opacity:.25} }
   @keyframes bob { 50% { transform:translateY(-3px); } }
@@ -327,8 +385,10 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
     .sunburst { display:none; }
+    .hero-orb,.hero-ring,.cube3d,.coin3d,.hero-spark { animation:none !important; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="sunburst"></div>
@@ -337,6 +397,7 @@
 
 <div class="stage" id="stage">
   <div class="topbar">
+    <span class="cloud-status" id="cloud-status" data-state="checking" role="status" aria-live="polite">Connecting to Supabase…</span>
     <button class="icon-btn" id="help-btn" type="button" aria-label="How to play" title="How to play">?</button>
     <button class="icon-btn" id="sound-btn" type="button" aria-label="Toggle sound" title="Sound"></button>
   </div>
@@ -345,6 +406,13 @@
   <section id="lobby" class="screen">
     <div class="sign">
       <i class="bulbs top"></i><i class="bulbs top b"></i><i class="bulbs bot"></i><i class="bulbs bot b"></i>
+      <div class="hero-3d" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <div class="hero-ring"></div>
+        <div class="cube3d"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></div>
+        <div class="coin3d"><span>?</span></div>
+        <div class="hero-spark spark-a">✦</div><div class="hero-spark spark-b">✧</div>
+      </div>
       <h1>Plausible<br>Deniability</h1>
       <p>The daily game show where lying is the point.</p>
     </div>
@@ -358,6 +426,11 @@
         <p class="sub">Three contestants will try to fool you, and you try to fool them.</p>
         <div class="cast" id="cast"></div>
       </div>
+    </div>
+
+    <div class="panel community-deck-panel" id="community-deck">
+      <div class="community-deck-head"><div><h2>Community deck</h2><p class="sub">Vote for a reviewed player-made prompt to appear in a future Community Show.</p></div><span class="community-badge">PLAYER MADE</span></div>
+      <div id="community-deck-list" class="community-deck-list"><p class="sub">Loading community prompts…</p></div>
     </div>
 
     <div class="row center lobby-actions">
@@ -374,7 +447,7 @@
   <section id="play" class="screen hidden">
     <div class="hud">
       <div class="pips" id="pips"></div>
-      <div class="chips"><span class="chip" id="twist-chip"></span><span class="chip combo hidden" id="combo-chip"></span></div>
+      <div class="chips"><span class="chip" id="twist-chip"></span><span class="chip combo hidden" id="combo-chip"></span><span class="chip combo hidden" id="bluff-chip"></span></div>
     </div>
 
     <div class="host-row">
@@ -410,6 +483,7 @@
       <div id="result" class="hidden">
         <h2 id="res-title"></h2>
         <div class="note" id="res-note"></div>
+        <div class="crowd-insight hidden" id="crowd-insight" aria-live="polite"></div>
         <div id="ledger"></div>
         <div class="row" style="margin-top:14px;"><button class="btn-go" id="next-btn" type="button">Next round</button></div>
       </div>
@@ -427,6 +501,12 @@
       <h2>Cards from tonight's show</h2>
       <p class="sub" id="f-cards-sub"></p>
       <div class="cardrow" id="f-cards"></div>
+    </div>
+    <div class="panel daily-community-panel" id="daily-community">
+      <div class="community-deck-head"><div><h2>Today's Reddit crowd</h2><p class="sub">Daily results and the top 10 players.</p></div><span class="community-badge">LIVE DAILY</span></div>
+      <div id="community-rank" class="community-rank">Loading today's leaderboard…</div>
+      <div id="community-leaderboard" class="daily-leaderboard"></div>
+      <div class="community-submit-row"><button class="btn-alt" id="community-submit-btn" type="button">Submit a community prompt</button><span id="community-submit-status" class="sub" aria-live="polite">Submissions are reviewed before they can appear in a show.</span></div>
     </div>
     <div class="nextshow">Next show in<b class="countdown">--:--:--</b></div>
     <div class="row center">
@@ -453,6 +533,281 @@
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
 <script>
+/* ===================================================================
+   SUPABASE + REDDIT IDENTITY
+   Static hosting uses the Supabase JS CDN. Devvit Web can instead supply
+   /api/init (recommended) or the legacy DEVVIT_USER_CONTEXT postMessage.
+   =================================================================== */
+const SUPABASE_URL = "https://nevoznbjtbucmblyklnn.supabase.co";
+// This is a public/publishable key, intended for browser use with RLS enabled.
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ldm96bmJqdGJ1Y21ibHlrbG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTM3OTksImV4cCI6MjExMTQ4OTc5OX0.qSPqzh1Bdo9zsO6gYvYEGi9-RJHvwr-XuU8PFOY0VhU";
+const SUPABASE_CONFIGURED = !!(window.supabase && typeof window.supabase.createClient === "function" && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("eyJ"));
+const sb = SUPABASE_CONFIGURED ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+}) : null;
+function setCloudStatus(message, state="checking") {
+  const el = $("cloud-status");
+  if (!el) return;
+  el.textContent = message;
+  el.dataset.state = state;
+}
+async function testSupabaseConnection() {
+  if (!SUPABASE_CONFIGURED || !sb) {
+    setCloudStatus("Cloud unavailable · local play enabled", "offline");
+    return false;
+  }
+  setCloudStatus("Connecting to Supabase…", "checking");
+  const checks = [
+    ["daily_shows", () => sb.from("daily_shows").select("show_date", { head: true, count: "exact" }).limit(1)],
+    ["player_bluffs", () => sb.from("player_bluffs").select("id", { head: true, count: "exact" }).limit(1)],
+    ["daily_scores", () => sb.from("daily_scores").select("id", { head: true, count: "exact" }).limit(1)],
+    ["daily_votes", () => sb.from("daily_votes").select("id", { head: true, count: "exact" }).limit(1)],
+    ["player_profiles", () => sb.from("player_profiles").select("username", { head: true, count: "exact" }).limit(1)],
+    ["community_prompts", () => sb.from("community_prompts").select("id", { head: true, count: "exact" }).eq("status", "approved").limit(1)]
+  ];
+  try {
+    const results = await Promise.all(checks.map(async ([table, run]) => {
+      try { const result = await run(); return { table, error: result.error || null }; }
+      catch (error) { return { table, error }; }
+    }));
+    const blocked = results.filter(result => result.error);
+    if (blocked.length) {
+      const names = blocked.map(result => result.table).join(", ");
+      console.warn("Supabase connection check: tables unavailable", blocked);
+      setCloudStatus(`Connected, but database access needs setup: ${names}`, "warning");
+      return false;
+    }
+    setCloudStatus("Supabase connected · core tables readable", "connected");
+    return true;
+  } catch (error) {
+    console.warn("Supabase connection check failed:", error);
+    setCloudStatus("Supabase unreachable · local play enabled", "offline");
+    return false;
+  }
+}
+let currentRedditUser = null;
+let devvitServerMode = false;
+let devvitIdentityPromise = null;
+async function devvitApi(path, options={}){
+  const response=await fetch(path,{method:options.method||"GET",credentials:"same-origin",headers:{"Accept":"application/json","Content-Type":"application/json",...(options.headers||{})},body:options.body===undefined?undefined:JSON.stringify(options.body)});
+  let payload={}; try{ payload=await response.json(); }catch(_){ payload={}; }
+  if(!response.ok) throw new Error(payload.error||`Devvit API request failed (${response.status}).`);
+  return payload;
+}
+const PLAYER_SESSION_KEY = "pd2_player_session";
+function sessionId(){
+  let id = safeGet(PLAYER_SESSION_KEY);
+  if(!id){ id = "pd-"+Math.random().toString(36).slice(2)+Date.now().toString(36); safeSet(PLAYER_SESSION_KEY,id); }
+  return String(id);
+}
+function cleanRedditName(value){
+  const raw=String(value||"").trim().replace(/^u\//i,"").replace(/^\//,"");
+  return /^[A-Za-z0-9_-]{1,20}$/.test(raw) ? raw : null;
+}
+function playerName(){ return currentRedditUser || ("Guest-"+sessionId().slice(3,8).toUpperCase()); }
+function redditLabel(name=playerName()){ const clean=String(name||"Guest").replace(/^u\//i,""); return clean.startsWith("Guest-") ? clean : "u/"+clean; }
+function applyRedditIdentity(value){
+  const name=cleanRedditName(value);
+  if(!name) return false;
+  currentRedditUser=name; YOU.name="u/"+name; YOU.short=name.length>13?name.slice(0,12)+"…":name;
+  if(typeof renderLobby==="function" && $("lobby") && !$("lobby").classList.contains("hidden")) renderLobby();
+  return true;
+}
+window.addEventListener("message",event=>{
+  if(event.source!==window.parent || !event.data || event.data.type!=="DEVVIT_USER_CONTEXT") return;
+  applyRedditIdentity(event.data.username);
+});
+async function loadDevvitIdentity(){
+  try{
+    const response=await fetch("/api/init",{credentials:"same-origin",headers:{"Accept":"application/json"}});
+    if(response.ok){ const payload=await response.json(); devvitServerMode=true; applyRedditIdentity(payload.username); return true; }
+  }catch(_){ /* Normal GitHub Pages hosting has no Devvit endpoint. */ }
+  return false;
+}
+function normalizeCloudDailyRound(raw, index) {
+  if (!raw || typeof raw !== "object") return null;
+  const cat = String(raw.cat ?? raw.category ?? "Daily show").trim().slice(0, 60);
+  const topic = String(raw.topic ?? raw.title ?? "").trim().slice(0, 100);
+  const real = String(raw.real ?? raw.fact ?? raw.real_fact ?? "").trim().slice(0, 500);
+  const note = String(raw.note ?? raw.explanation ?? "").trim().slice(0, 700);
+  const rawBluffs = Array.isArray(raw.bluffs) ? raw.bluffs : [];
+  const bluffs = rawBluffs.map(item => {
+    const t = String(typeof item === "string" ? item : (item && (item.t ?? item.text ?? item.bluff_text)) || "").trim().slice(0, 170);
+    const proposed = typeof item === "object" && item ? Number(item.b ?? item.weight ?? 0.75) : 0.75;
+    return { t, b: Number.isFinite(proposed) ? clamp(proposed, 0.1, 1.25) : 0.75 };
+  }).filter(item => item.t.length >= MIN_LIE).slice(0, 3);
+  if (topic.length < 2 || real.length < MIN_LIE || bluffs.length !== 3) return null;
+  return {
+    id: `cloud-${dateKey()}-${index + 1}`, cat, topic, real,
+    note: note || "This fact was loaded from today's saved Supabase show.",
+    bluffs, cloudDaily: true
+  };
+}
+async function getDailyShow() {
+  // Devvit uses its server routes; until a daily-show endpoint is added there,
+  // it safely falls back to the built-in question bank.
+  if (!sb || devvitServerMode) return null;
+  try {
+    const { data, error } = await sb.from("daily_shows").select("twist_id,rounds").eq("show_date", dateKey()).maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+    const sourceRounds = Array.isArray(data.rounds) ? data.rounds : (data.rounds && Array.isArray(data.rounds.rounds) ? data.rounds.rounds : null);
+    if (!sourceRounds || sourceRounds.length !== ROUND_COUNT) {
+      console.warn("Today's daily_shows row must contain exactly four round objects; using the built-in bank instead.");
+      return null;
+    }
+    const rounds = sourceRounds.map(normalizeCloudDailyRound);
+    if (rounds.some(round => !round)) {
+      console.warn("Today's daily_shows row is missing a topic, true fact, or three valid bluffs; using the built-in bank instead.");
+      return null;
+    }
+    return { rounds, twist: TWISTS.find(twist => twist.id === data.twist_id) || todayTwist() };
+  } catch (error) {
+    console.warn("Saved daily show unavailable; using the built-in question bank:", error.message);
+    return null;
+  }
+}
+
+async function getRoundOpponents(roundIndex,curTopic){
+  if(!G || G.mode!=="daily") return null;
+  if(devvitServerMode){
+    try{ const result=await devvitApi(`/api/community/opponents?roundIndex=${roundIndex}&date=${dateKey()}`); return result.opponents&&result.opponents.length>=3?result.opponents:null; }
+    catch(error){ console.warn("Devvit community bluffs unavailable:",error.message); return null; }
+  }
+  if(!sb) return null;
+  try{
+    const {data,error}=await sb.from("player_bluffs").select("id,username,bluff_text,fooled_count")
+      .eq("show_date",dateKey()).eq("round_index",roundIndex)
+      .order("fooled_count",{ascending:false}).limit(20);
+    if(error) throw error;
+    const rows=(data||[]).filter(row=>row.bluff_text && row.username && row.username!==playerName() && row.bluff_text.trim().length>=MIN_LIE);
+    if(rows.length<3) return null;
+    return shuffle(rows).slice(0,3);
+  }catch(error){ console.warn("Community bluffs unavailable:",error.message); return null; }
+}
+async function uploadUserBluff(roundIndex,username,bluffText){
+  if(!bluffText || !G || G.mode!=="daily") return null;
+  if(devvitServerMode){ try{return await devvitApi("/api/community/bluffs",{method:"POST",body:{date:dateKey(),roundIndex,bluffText}});}catch(error){ console.warn("Bluff upload skipped:",error.message); return null; } }
+  if(!sb) return null;
+  try{
+    const {data,error}=await sb.from("player_bluffs").insert({show_date:dateKey(),round_index:roundIndex,username,bluff_text:bluffText}).select("id").single();
+    if(error) throw error;
+    return data;
+  }catch(error){ console.warn("Bluff upload skipped:",error.message); return null; }
+}
+async function recordDailyVote(roundIndex,picked){
+  if(!G || G.mode!=="daily") return;
+  if(devvitServerMode){ try{ await devvitApi("/api/daily/vote",{method:"POST",body:{date:dateKey(),roundIndex,selectedTrue:!!(picked&&picked.real),selectedBluffId:picked&&picked.ghostId||null}}); }catch(error){ console.warn("Crowd vote could not be recorded:",error.message); } return; }
+  if(!sb) return;
+  try{
+    const {error}=await sb.from("daily_votes").upsert({show_date:dateKey(),round_index:roundIndex,session_id:sessionId(),selected_true:!!(picked&&picked.real),selected_bluff_id:picked&&picked.ghostId||null},{onConflict:"show_date,round_index,session_id",ignoreDuplicates:true});
+    if(error) throw error;
+  }catch(error){ console.warn("Crowd vote could not be recorded:",error.message); }
+}
+async function getCrowdStats(roundIndex,picked){
+  if(devvitServerMode){ try{ const result=await devvitApi(`/api/daily/crowd?date=${dateKey()}&roundIndex=${roundIndex}&selectedBluffId=${encodeURIComponent(picked&&picked.ghostId||"")}`); return result.stats||null; }catch(error){ console.warn("Crowd stats unavailable:",error.message); return null; } }
+  if(!sb) return null;
+  try{
+    const base=sb.from("daily_votes").select("id",{count:"exact",head:true}).eq("show_date",dateKey()).eq("round_index",roundIndex);
+    const truthQuery=sb.from("daily_votes").select("id",{count:"exact",head:true}).eq("show_date",dateKey()).eq("round_index",roundIndex).eq("selected_true",true);
+    const [all,truth]=await Promise.all([base,truthQuery]);
+    if(all.error||truth.error) throw (all.error||truth.error);
+    let sameLie=0;
+    if(picked&&picked.ghostId){
+      const specific=await sb.from("daily_votes").select("id",{count:"exact",head:true}).eq("show_date",dateKey()).eq("round_index",roundIndex).eq("selected_bluff_id",picked.ghostId);
+      if(!specific.error) sameLie=specific.count||0;
+    }
+    const total=all.count||0, spotted=truth.count||0;
+    return {total,spotted,fooled:Math.max(0,total-spotted),sameLie,spottedPct:total?Math.round(spotted/total*100):0,fooledPct:total?Math.round((total-spotted)/total*100):0,sameLiePct:total?Math.round(sameLie/total*100):0};
+  }catch(error){ console.warn("Crowd stats unavailable:",error.message); return null; }
+}
+async function submitDailyScore(username,score,fooledTotal){
+  if(!G || G.mode!=="daily") return null;
+  if(devvitServerMode){ try{ const result=await devvitApi("/api/daily/score",{method:"POST",body:{date:dateKey(),score,fooledTotal}}); return result.stats||null; }catch(error){ console.warn("Daily score upload skipped:",error.message); return null; } }
+  if(!sb) return null;
+  try{
+    const {error:saveError}=await sb.from("daily_scores").upsert({show_date:dateKey(),username,score,fooled_total:fooledTotal},{onConflict:"show_date,username"});
+    if(saveError) throw saveError;
+    return await fetchDailyLeaderboard(username,score);
+  }catch(error){ console.warn("Daily score upload skipped:",error.message); return null; }
+}
+async function fetchDailyLeaderboard(username=playerName(),score=null){
+  if(devvitServerMode){ try{ const result=await devvitApi(`/api/daily/leaderboard?date=${dateKey()}&score=${score===null?"":encodeURIComponent(score)}`); return result.stats||null; }catch(error){ console.warn("Leaderboard unavailable:",error.message); return null; } }
+  if(!sb) return null;
+  try{
+    const {data,error}=await sb.from("daily_scores").select("username,score,fooled_total").eq("show_date",dateKey()).order("score",{ascending:false}).limit(500);
+    if(error) throw error;
+    const rows=data||[], mine=score===null?(rows.find(r=>r.username===username)||{}).score:score;
+    const below=rows.filter(r=>Number(r.score)<Number(mine)).length;
+    return {rows:rows.slice(0,10),total:rows.length,percentile:rows.length&&Number.isFinite(Number(mine))?Math.round(below/rows.length*100):null};
+  }catch(error){ console.warn("Leaderboard unavailable:",error.message); return null; }
+}
+async function syncPlayerProfile(){
+  if(devvitServerMode){ try{ await devvitApi("/api/player/profile",{method:"POST",body:{totalXp:SAVE.xp,gamesPlayed:SAVE.played,bestScore:SAVE.best}}); }catch(error){ console.warn("Cloud profile sync skipped:",error.message); } return; }
+  if(!sb) return;
+  try{
+    const {error}=await sb.from("player_profiles").upsert({username:playerName(),total_xp:SAVE.xp,games_played:SAVE.played,best_score:SAVE.best,updated_at:new Date().toISOString()},{onConflict:"username"});
+    if(error) throw error;
+  }catch(error){ console.warn("Cloud profile sync skipped:",error.message); }
+}
+async function loadCloudPlayerProfile(){
+  if(devvitServerMode){
+    try{ const result=await devvitApi("/api/player/profile"); const data=result.profile; if(!data) return false; SAVE.xp=Math.max(SAVE.xp,Number(data.total_xp)||0); SAVE.played=Math.max(SAVE.played,Number(data.games_played)||0); SAVE.best=Math.max(SAVE.best,Number(data.best_score)||0); persist(); return true; }
+    catch(error){ console.warn("Cloud profile download skipped:",error.message); return false; }
+  }
+  if(!sb) return false;
+  try{
+    const {data,error}=await sb.from("player_profiles").select("total_xp,games_played,best_score").eq("username",playerName()).maybeSingle();
+    if(error) throw error;
+    if(!data) return false;
+    SAVE.xp=Math.max(SAVE.xp,Number(data.total_xp)||0);
+    SAVE.played=Math.max(SAVE.played,Number(data.games_played)||0);
+    SAVE.best=Math.max(SAVE.best,Number(data.best_score)||0);
+    persist();
+    return true;
+  }catch(error){ console.warn("Cloud profile download skipped:",error.message); return false; }
+}
+async function getFeaturedCommunityPrompt(){
+  if(new Date().getDay()!==5) return null;
+  if(devvitServerMode){ try{ const result=await devvitApi(`/api/community/featured?date=${dateKey()}`); return result.prompt||null; }catch(error){ console.warn("Friday community prompt unavailable:",error.message); return null; } }
+  if(!sb) return null;
+  try{
+    const {data,error}=await sb.from("community_prompts").select("id,username,topic,fact_text,lie_text,vote_count")
+      .eq("status","approved").eq("featured_date",dateKey()).order("vote_count",{ascending:false}).limit(1).maybeSingle();
+    if(error) throw error;
+    return data||null;
+  }catch(error){ console.warn("Friday community prompt unavailable:",error.message); return null; }
+}
+async function submitCommunityPrompt(topic,factText,lieText){
+  if(devvitServerMode){ await devvitApi("/api/community/prompts",{method:"POST",body:{date:dateKey(),topic,factText,lieText}}); return; }
+  if(!sb) throw new Error("Connect Supabase first by adding your project URL and publishable/anon key.");
+  const {error}=await sb.from("community_prompts").insert({show_date:dateKey(),username:playerName(),topic,fact_text:factText,lie_text:lieText,status:"pending"});
+  if(error) throw error;
+}
+async function loadCommunityDeck(){
+  const host=$("community-deck-list"); if(!host) return;
+  if(!sb && !devvitServerMode){ host.innerHTML='<p class="sub">Connect Supabase to load player-made prompts. The main game still works offline.</p>'; return; }
+  try{
+    if(devvitServerMode){ const result=await devvitApi("/api/community/deck"); const prompts=result.prompts||[]; if(!prompts.length){ host.innerHTML='<p class="sub">No reviewed prompts yet. Submit the first one after a daily run!</p>'; return; } host.innerHTML=prompts.map(row=>`<div class="community-item"><div><b>${esc(row.topic)}</b><small>Submitted by ${esc(redditLabel(row.username))} · ${fmt(row.vote_count||0)} votes</small></div><button class="btn-alt" type="button" data-community-vote="${esc(row.id)}">▲ Vote</button></div>`).join(""); qsa("[data-community-vote]",host).forEach(button=>button.addEventListener("click",()=>voteCommunityPrompt(button.dataset.communityVote,button))); return; }
+    const {data,error}=await sb.from("community_prompts").select("id,username,topic,vote_count").eq("status","approved").order("vote_count",{ascending:false}).limit(3);
+    if(error) throw error;
+    if(!data||!data.length){ host.innerHTML='<p class="sub">No reviewed prompts yet. Submit the first one after a daily run!</p>'; return; }
+    host.innerHTML=data.map(row=>`<div class="community-item"><div><b>${esc(row.topic)}</b><small>Submitted by ${esc(redditLabel(row.username))} · ${fmt(row.vote_count||0)} votes</small></div><button class="btn-alt" type="button" data-community-vote="${esc(row.id)}">▲ Vote</button></div>`).join("");
+    qsa("[data-community-vote]",host).forEach(button=>button.addEventListener("click",()=>voteCommunityPrompt(button.dataset.communityVote,button)));
+  }catch(error){ host.innerHTML='<p class="sub">Community deck is temporarily unavailable.</p>'; console.warn(error); }
+}
+async function voteCommunityPrompt(promptId,button){
+  if(!sb && !devvitServerMode) return;
+  button.disabled=true;
+  try{
+    let alreadyVoted=false;
+    if(devvitServerMode){ const result=await devvitApi("/api/community/vote",{method:"POST",body:{promptId}}); alreadyVoted=!!result.alreadyVoted; }
+    else { const {error}=await sb.from("community_prompt_votes").insert({prompt_id:promptId,session_id:sessionId()}); if(error && error.code!=="23505") throw error; alreadyVoted=!!error; }
+    toast(alreadyVoted?"You already voted for this prompt.":"Vote recorded!");
+    await loadCommunityDeck();
+  }catch(error){ button.disabled=false; toast("That vote could not be saved."); console.warn(error); }
+}
+
 /* ===================================================================
    CONTENT: 24 rounds. One TRUE fact, a note, and 3 invented bluffs
    (one per rival). b = how believable a bluff is to the bots.
@@ -919,19 +1274,29 @@ function renderLobby(){
    GAME STATE
    =================================================================== */
 let G=null;
-function buildRounds(seedStr, mode){
+function buildRounds(seedStr, mode, featuredPrompt=null, cloudRounds=null){
   const r=mulberry32(seedFrom(seedStr));
   let pool=BANK.map(b=>b);
   if(mode==="practice"){
     const shuf=shuffle(pool); const unseen=shuf.filter(b=>!SAVE.album[b.id]), seen=shuf.filter(b=>SAVE.album[b.id]);
     pool=[...unseen,...seen];
   } else pool=shuffle(pool,r);
-  return pool.slice(0,ROUND_COUNT).map((it,i)=>({...it,_i:i}));
+  const rounds=(mode==="daily" && Array.isArray(cloudRounds) && cloudRounds.length===ROUND_COUNT)
+    ? cloudRounds.map((it,i)=>({...it,_i:i,cloudDaily:true}))
+    : pool.slice(0,ROUND_COUNT).map((it,i)=>({...it,_i:i}));
+  if(mode==="daily" && featuredPrompt && rounds.length){
+    const source=BANK.find(b=>b.id===rounds[rounds.length-1].id) || rounds[rounds.length-1];
+    const communityRound={...source,id:"community-"+featuredPrompt.id,cat:"Community Show",topic:featuredPrompt.topic||"Community Pick",
+      real:featuredPrompt.fact_text,note:"Community submission reviewed by the game's moderators. Submitted by "+redditLabel(featuredPrompt.username)+".",
+      communityAuthor:featuredPrompt.username,communityLie:featuredPrompt.lie_text,communityBadge:true,_i:ROUND_COUNT-1};
+    rounds[rounds.length-1]=communityRound;
+  }
+  return rounds;
 }
-function newGame(mode){
-  const twist = mode==="daily" ? todayTwist() : TWISTS[0];
+function newGame(mode, featuredPrompt=null, dailyShow=null){
+  const twist = mode==="daily" ? (dailyShow&&dailyShow.twist ? dailyShow.twist : todayTwist()) : TWISTS[0];
   const handIds = dealHand(mode==="daily"?dateKey():null, twist.hand);
-  G = { mode, twist, rounds:buildRounds(mode==="daily"?dateKey():"p"+Date.now(), mode), r:0, score:0, marks:[], combo:0,
+  G = { mode, twist, cloudShow:!!(mode==="daily" && dailyShow && dailyShow.rounds), rounds:buildRounds(mode==="daily"?dateKey():"p"+Date.now(), mode, featuredPrompt, dailyShow&&dailyShow.rounds), r:0, score:0, marks:[], combo:0, bluffStreak:0,
         bot:{sam:0,gus:0,fox:0}, hand:handIds.map(id=>({id,used:false})),
         userBluff:"", options:[], phase:"", usedTool:false, armedDouble:false, shield:false, horn:false, eliminated:[],
         fooled:0, doubledWin:false, quickWin:false, found:[], settled:false, botPicks:{} };
@@ -943,8 +1308,13 @@ function onPlay(){
   if(today){ showFinal(today, true); return; }
   startGame("daily");
 }
-function startGame(mode){
-  newGame(mode);
+async function startGame(mode){
+  if(devvitIdentityPromise) await devvitIdentityPromise;
+  let featuredPrompt=null, dailyShow=null;
+  if(mode==="daily") {
+    [dailyShow,featuredPrompt]=await Promise.all([getDailyShow(),getFeaturedCommunityPrompt()]);
+  }
+  newGame(mode,featuredPrompt,dailyShow);
   curtainTo(()=>{
     buildPodiums();
     CONTESTANTS.forEach(c=>setLed(c.id,0,true));
@@ -960,7 +1330,8 @@ function renderHud(){
     return `<div class="pip ${st||""} ${i===G.r&&!st?"now":""} ${jp?"jp":""}">${st==="win"?"✓":st==="lose"?"✗":i+1}</div>`;
   }).join("");
   $("twist-chip").textContent=G.twist.name;
-  const cc=$("combo-chip"); if(G.combo>=2){ cc.textContent=`Combo x${G.combo}`; cc.classList.remove("hidden"); } else cc.classList.add("hidden");
+  const cc=$("combo-chip"); if(G.combo>=2){ cc.textContent=`Truth combo x${G.combo}`; cc.classList.remove("hidden"); } else cc.classList.add("hidden");
+  const bc=$("bluff-chip"); if(G.bluffStreak>=1){ bc.textContent=`Bluff streak x${G.bluffStreak}`; bc.classList.remove("hidden"); } else bc.classList.add("hidden");
 }
 function renderHand(){
   const h=$("hand");
@@ -1005,7 +1376,7 @@ function startRound(){
   $("intro-big").textContent = jp ? "Jackpot round" : "Round "+(G.r+1);
   $("p-intro").classList.toggle("jackpot",jp);
   $("intro-topic").textContent = "Topic: "+cur.topic;
-  $("intro-cat").textContent = jp ? "Everything you score this round counts double." : cur.cat;
+  $("intro-cat").textContent = cur.communityBadge ? "✦ FRIDAY COMMUNITY SHOW · submitted by "+redditLabel(cur.communityAuthor) : (jp ? "Everything you score this round counts double." : cur.cat);
   host(jp ? "Jackpot time! Points count double." : `Round ${G.r+1} of ${ROUND_COUNT}.`, "Get ready to bluff.", "happy");
   showPhase("p-intro"); SFX.slam();
   const go=()=>{ clearPending(); startWrite(); };
@@ -1035,7 +1406,12 @@ function updateMeter(){
 function startWrite(){
   clearPending(); G.phase="write";
   const cur=G.rounds[G.r];
-  $("w-cat").textContent=cur.cat; $("w-topic").textContent=cur.topic;
+  $("w-cat").textContent=cur.communityBadge?"FRIDAY COMMUNITY SHOW":cur.cat;
+  $("w-topic").textContent=cur.topic;
+  $("w-topic").closest(".topic-ticket").classList.toggle("community-ticket",!!cur.communityBadge);
+  let communityAuthor=document.querySelector("#p-write .topic-ticket .community-author");
+  if(cur.communityBadge){ if(!communityAuthor){ communityAuthor=document.createElement("span"); communityAuthor.className="community-author"; $("w-topic").closest(".topic-ticket").appendChild(communityAuthor); } communityAuthor.textContent="✦ Community pick by "+redditLabel(cur.communityAuthor); }
+  else if(communityAuthor) communityAuthor.remove();
   $("leds").innerHTML = "<i></i>".repeat(10);
   $("bluff").value=""; updateMeter();
   $("starters").innerHTML = STARTERS.map((c,i)=>`<button class="starter" data-i="${i}" type="button">${esc(c.trim())}...</button>`).join("");
@@ -1047,14 +1423,18 @@ function startWrite(){
   $("bluff").focus({preventScroll:true});
   startClock(WRITE_SECONDS, ()=>lockBluff(false,true));
 }
-function lockBluff(skip, auto=false){
+async function lockBluff(skip, auto=false){
+  if(!G || G.lockingBluff) return;
   const text=$("bluff").value.trim();
   if(auto && text.length<MIN_LIE) skip=true;
   if(!skip && text.length<MIN_LIE){ toast("Write a full sentence (at least 20 characters), or skip this round's lie."); return; }
+  G.lockingBluff=true;
   stopClock(); clearPending(); SFX.lock();
   G.userBluff = skip ? "" : text;
   setStatus("you", G.userBluff?"ready":"skipped"); setMood("you","idle");
-  startVote();
+  if(G.userBluff && G.mode==="daily") await uploadUserBluff(G.r,playerName(),G.userBluff);
+  if(!G) return;
+  await startVote();
 }
 
 /* ---------- vote phase ---------- */
@@ -1067,22 +1447,33 @@ function botVote(bot){
   for(const c of cands){ x-=c.w; if(x<=0) return c.o; }
   return cands[cands.length-1].o;
 }
-function startVote(){
-  clearPending(); G.phase="vote";
-  const cur=G.rounds[G.r];
+async function startVote(){
+  clearPending(); G.phase="loading";
+  const gameAtStart=G, cur=G.rounds[G.r], roundAtStart=G.r;
+  host("Checking today's community deck…","Finding player-written bluffs. Bots will fill any empty seats.","think");
+  const realOpponents=await getRoundOpponents(G.r,cur.topic);
+  if(!G || G!==gameAtStart || G.r!==roundAtStart) return;
+  G.phase="vote"; G.lockingBluff=false;
   const opts=[{id:"real",text:cur.real,real:true,author:"The real fact"}];
-  BOTS.forEach((b,i)=>opts.push({id:"bot-"+b.id,text:cur.bluffs[i].t,author:b.name,botId:b.id,owner:b.id,color:b.color,w:cur.bluffs[i].b}));
+  BOTS.forEach((b,i)=>{
+    const featuredLie=!!(cur.communityBadge && i===0);
+    const community=realOpponents && !featuredLie ? realOpponents[i-(cur.communityBadge?1:0)] : null;
+    const source=featuredLie ? {t:cur.communityLie,b:.85,author:redditLabel(cur.communityAuthor),community:true} : cur.bluffs[i];
+    opts.push(community ? {id:"ghost-"+community.id,text:community.bluff_text,author:redditLabel(community.username),botId:b.id,owner:b.id,color:b.color,w:clamp((community.fooled_count||0)/20+.55,.55,1.25),ghostId:community.id,community:true}
+      : {id:(featuredLie?"community-lie-":"bot-")+b.id,text:source.t,author:source.author||b.name,botId:b.id,owner:b.id,color:b.color,w:source.b,community:!!source.community});
+  });
   if(G.userBluff) opts.push({id:"you",text:G.userBluff,author:"You",you:true,owner:"you",color:YOU.color,w:userWeight(G.userBluff)});
   G.options=shuffle(opts);
   G.botPicks={}; BOTS.forEach(b=>G.botPicks[b.id]=botVote(b).id);
   G.eliminated=[]; $("result").classList.add("hidden");
   $("cards").innerHTML = G.options.map((o,i)=>`
     <div class="fcard ${o.you?"mine":""}" data-id="${o.id}" style="--i:${i}"><div class="fc-in">
-      <button class="face front" type="button" ${o.you?"disabled":""}><span class="badge">${i+1}</span>${o.you?'<span class="ribbon">Your lie</span>':""}<span class="txt">${esc(o.text)}</span><span class="tags"></span></button>
+      <button class="face front" type="button" ${o.you?"disabled":""}><span class="badge">${i+1}</span>${o.you?'<span class="ribbon">Your lie</span>':""}<span class="txt">${esc(o.text)}</span>${o.community?'<span class="ghost-tag">COMMUNITY</span>':""}<span class="tags"></span></button>
       <div class="face back ${o.real?"t":"l"}"><div class="stamp">${o.real?"TRUE":"LIE"}</div><div class="btxt">${esc(o.text)}</div><div class="by"></div><div class="voted"></div></div>
     </div></div>`).join("");
   qsa("#cards .front:not([disabled])").forEach(b=>b.addEventListener("click",()=>settle(b.closest(".fcard").dataset.id)));
-  $("cardhint").textContent = `Tap the card you think is TRUE. ${G.options.length-1} of these ${G.options.length} are lies.`;
+  const ghostCount=G.options.filter(o=>o.ghostId).length;
+  $("cardhint").textContent = `Tap the card you think is TRUE. ${G.options.length-1} of these ${G.options.length} are lies.`+(ghostCount?` ${ghostCount} written by real players today.`:"");
   host("Which card is the real fact?", "Tap it. Faster answers score more.", "idle");
   CONTESTANTS.forEach(c=>{ setMood(c.id, c.id==="you"?"think":"think"); });
   BOTS.forEach(b=>{ setStatus(b.id,"thinking..."); });
@@ -1152,13 +1543,20 @@ function settle(pickId){
     if(G.horn&&base>0){ rows.push(["Bullhorn x2",youFool]); youFool*=2; }
     if(mult>1&&youFool>0){ rows.push(["Jackpot round x2",youFool]); youFool*=2; }
   } else rows.push(["Your lie (skipped)",0]);
+  const consecutiveBluff=!!G.userBluff && foolCount>=2;
+  G.bluffStreak=consecutiveBluff ? G.bluffStreak+1 : 0;
+  if(G.bluffStreak>=2 && youFool>0){
+    const manipMultiplier=Math.min(3,1+(G.bluffStreak-1)*.5), bonus=Math.round(youFool*(manipMultiplier-1));
+    rows.push([`Master Manipulator x${manipMultiplier.toFixed(1)}`,bonus]); youFool+=bonus;
+  }
   if(correct) flips["real"].push({who:"you",amt:youTruth}); else if(youTruth<0) flips["real"].push({who:"you",amt:youTruth});
   const before=G.score; G.score=Math.max(0,G.score+youTruth+youFool); G.fooled+=foolCount;
+  if(G.mode==="daily" && picked) G.voteCloudPromise=recordDailyVote(G.r,picked);
   BOTS.forEach(b=>{ Object.values(flips).forEach(arr=>arr.forEach(e=>{ if(e.who===b.id) G.bot[b.id]+=e.amt; })); });
   if(correct){ G.combo++; } else if(!G.shield){ G.combo=0; }
   G.marks[G.r]=correct?"win":"lose";
   let isNew=false, foil=false;
-  if(correct){ foil=leftSec>=T.vote*.7 && G.mode==="daily"; const had=SAVE.album[cur.id]; if(!had||(foil&&!had.foil)){ isNew=!had; SAVE.album[cur.id]={foil:foil||(had&&had.foil)||false,date:dateKey()}; persist(); }
+  if(correct && !cur.communityBadge && !cur.cloudDaily){ foil=leftSec>=T.vote*.7 && G.mode==="daily"; const had=SAVE.album[cur.id]; if(!had||(foil&&!had.foil)){ isNew=!had; SAVE.album[cur.id]={foil:foil||(had&&had.foil)||false,date:dateKey()}; persist(); }
     G.found.push({id:cur.id,isNew,foil:!!SAVE.album[cur.id].foil}); }
   runReveal({picked,pickId,correct,votes,flips,rows,gained:G.score-before,cur,isNew,foil});
 }
@@ -1167,10 +1565,19 @@ function settle(pickId){
 function chipHtml(w){ const c=CONTESTANTS.find(x=>x.id===w); return `<span class="vchip" style="--c:${c.color}">${c.short}</span>`; }
 function runReveal(R){
   clearPending(); renderHud();
+  const crowd=$("crowd-insight"); crowd.classList.add("hidden"); crowd.innerHTML="";
+  if(G.mode==="daily" && (sb || devvitServerMode)){
+    crowd.classList.remove("hidden"); crowd.innerHTML='<b>Reading today’s crowd…</b><div class="sub">Anonymous vote totals are loading.</div>';
+    Promise.resolve(G.voteCloudPromise).then(()=>getCrowdStats(G.r,R.picked)).then(stats=>{
+      if(!stats || !stats.total){ crowd.innerHTML='<b>Be one of the first votes today.</b><div class="sub">Crowd percentages appear as more players finish this round.</div>'; return; }
+      const detail=R.picked&&R.picked.ghostId ? `<div>${stats.sameLiePct}% also picked this exact Redditor bluff.</div>` : "";
+      crowd.innerHTML=`<b>${stats.fooledPct}% of today's players picked a lie.</b> ${stats.spottedPct}% found the truth · ${stats.total} vote${stats.total===1?"":"s"}${detail}<div class="crowd-meter"><i style="width:${stats.spottedPct}%"></i></div>`;
+    }).catch(()=>{ crowd.classList.add("hidden"); });
+  }
   // fill the backs
   G.options.forEach(o=>{
     const el=cardEl(o.id), v=R.votes[o.id];
-    el.querySelector(".by").textContent = o.real ? "The real fact." : (o.you ? "You wrote this one." : "Written by "+o.author+".");
+    el.querySelector(".by").textContent = o.real ? "The real fact." : (o.you ? "Written by "+redditLabel()+"." : "Written by "+o.author+".");
     el.querySelector(".voted").innerHTML = v.length ? "Picked by "+v.map(chipHtml).join("") : "Nobody picked this one.";
     el.classList.add("locked"); if(R.picked&&R.picked.id===o.id) el.classList.add("picked");
   });
@@ -1220,16 +1627,17 @@ function nextRound(){ SFX.click(); if(G.r<ROUND_COUNT-1){ G.r++; startRound(); }
    FINISH + FINAL SCREEN
    =================================================================== */
 function standings(){
-  return [{id:"you",name:"You",short:"You",color:YOU.color,score:G.score,you:true}, ...BOTS.map(b=>({id:b.id,name:b.name,short:b.short,color:b.color,score:G.bot[b.id]}))]
+  return [{id:"you",name:YOU.name,short:YOU.short,color:YOU.color,score:G.score,you:true}, ...BOTS.map(b=>({id:b.id,name:b.name,short:b.short,color:b.color,score:G.bot[b.id]}))]
     .sort((a,b)=>b.score-a.score||(b.you?1:0)-(a.you?1:0));
 }
 function finishGame(){
   clearPending(); stopClock();
   const list=standings(), rank=list.findIndex(p=>p.you)+1;
-  const xpGain=Math.round(G.score/(G.mode==="daily"?10:20));
+  const winsNow=G.marks.filter(m=>m==="win").length;
+  const xpGain=(G.mode==="daily"?25:12)+(winsNow*20)+Math.round(Math.max(0,G.score)/80)+(G.fooled*10);
   const before=levelInfo(SAVE.xp); SAVE.xp+=xpGain; const after=levelInfo(SAVE.xp);
   const res={score:G.score,marks:G.marks,rank,total:list.length,standings:list.map(p=>({id:p.id,short:p.short,color:p.color,score:p.score,you:!!p.you})),
-    twist:G.twist.name,cards:G.found,mode:G.mode,fooled:G.fooled,xpGain,lvBefore:before.level,lvAfter:after.level,pctBefore:before.pct,date:dateKey()};
+    twist:G.twist.name,cards:G.found,cloudShow:!!G.cloudShow,mode:G.mode,fooled:G.fooled,xpGain,lvBefore:before.level,lvAfter:after.level,pctBefore:before.pct,date:dateKey()};
   if(G.mode==="daily"){
     const y=new Date(); y.setDate(y.getDate()-1);
     SAVE.streak = SAVE.last===dateKey(y) ? SAVE.streak+1 : 1; SAVE.last=dateKey(); SAVE.played+=1; SAVE.best=Math.max(SAVE.best,G.score);
@@ -1237,8 +1645,24 @@ function finishGame(){
   }
   persist();
   curtainTo(()=>showFinal(res,false));
+  syncPlayerProfile();
 }
 let lastRes=null;
+function updateCommunityFinal(stats){
+  const rank=$("community-rank"), board=$("community-leaderboard");
+  if(!stats){ rank.textContent="Daily leaderboard is offline. Your score and XP are still saved on this device."; board.innerHTML=""; return; }
+  rank.innerHTML=stats.percentile===null?`${stats.total} players have posted a score today.`:`You outscored <b>${stats.percentile}%</b> of today's players · ${stats.total} total player${stats.total===1?"":"s"}.`;
+  board.innerHTML=stats.rows.length?stats.rows.map((row,i)=>`<div class="leader-row ${row.username===playerName()?"me":""}"><span class="place">${i+1}</span><span class="player">${esc(redditLabel(row.username))}${row.username===playerName()?" · YOU":""}</span><span class="points">${fmt(row.score)} pts</span></div>`).join(""):'<p class="sub">No daily scores yet. You can set the first mark.</p>';
+}
+async function refreshCommunityFinal(res,replay){
+  const panel=$("daily-community");
+  if(!panel) return;
+  if(res.mode!=="daily"){ panel.classList.add("hidden"); return; }
+  panel.classList.remove("hidden");
+  if(!sb && !devvitServerMode){ updateCommunityFinal(null); return; }
+  const stats=replay?await fetchDailyLeaderboard(playerName(),res.score):await submitDailyScore(playerName(),res.score,res.fooled||0);
+  updateCommunityFinal(stats);
+}
 function showFinal(res, replay){
   lastRes=res; clearPending(); stopClock();
   const wins=res.marks.filter(m=>m==="win").length;
@@ -1258,10 +1682,11 @@ function showFinal(res, replay){
     <div class="pstat"><b>${SAVE.streak}</b><span>day streak</span></div>`;
   if(!replay) setTimeout(()=>{ const f=document.querySelector("#f-profile .xpbar i"); if(f) f.style.width=L.pct+"%"; },300);
   const cards=(res.cards||[]);
-  $("f-cards-sub").textContent = cards.length ? `You found ${cards.length} real fact${cards.length===1?"":"s"}. Foil cards are for answers in the first 30% of the clock.` : "You didn't find a real fact tonight. Tomorrow's show has new ones.";
+  $("f-cards-sub").textContent = cards.length ? `You found ${cards.length} real fact${cards.length===1?"":"s"}. Foil cards are for answers in the first 30% of the clock.` : (res.cloudShow ? "Today's four questions were loaded from your saved Supabase daily show." : "You didn't find a real fact tonight. Tomorrow's show has new ones.");
   $("f-cards").innerHTML = cards.map(c=>{ const it=BANK.find(b=>b.id===c.id); return collectCardHtml(it,{isNew:c.isNew&&!replay,foil:c.foil,btn:true}); }).join("");
   qsa("#f-cards .acard").forEach(b=>b.addEventListener("click",()=>openCard(b.dataset.id)));
   showScreen("final");
+  refreshCommunityFinal(res,replay);
   if(!replay){ SFX.fanfare(); SFX.cheer(); if(res.rank<=2||wins>=3) setTimeout(()=>confetti(190),500); }
   updateCountdown();
 }
@@ -1295,6 +1720,28 @@ function openCard(id){
 }
 
 /* ===================================================================
+   COMMUNITY PROMPT SUBMISSION
+   =================================================================== */
+function openCommunitySubmit(){
+  if(!lastRes || lastRes.mode!=="daily"){ toast("Finish today's daily show before submitting a prompt."); return; }
+  openModal(`<h3>Pitch the Community Show</h3><p>Share one unusual true fact and one believable lie. A moderator must review it before it can appear in a Friday show.</p>
+    <label class="community-form-label" for="community-topic">Topic</label><input id="community-topic" class="community-form-input" maxlength="60" placeholder="e.g. Strange space facts" />
+    <label class="community-form-label" for="community-fact">The true fact</label><textarea id="community-fact" class="community-form-text" maxlength="220" placeholder="Write a fact that can be checked."></textarea>
+    <label class="community-form-label" for="community-lie">The believable lie</label><textarea id="community-lie" class="community-form-text" maxlength="220" placeholder="Write a convincing but invented alternative."></textarea>
+    <p id="community-form-status" style="font-size:.82rem;color:#8b351e;margin-top:8px;">No private information, insults, or harmful content. Submissions start as pending.</p>
+    <div class="row" style="margin-top:14px;"><button class="btn-light" id="community-cancel" type="button">Cancel</button><button class="btn-go" id="community-send" type="button">Send for review</button></div>`);
+  $("community-cancel").onclick=closeModal;
+  $("community-send").onclick=async()=>{
+    const topic=$("community-topic").value.trim(), fact=$("community-fact").value.trim(), lie=$("community-lie").value.trim(), status=$("community-form-status"), send=$("community-send");
+    if(topic.length<3||fact.length<25||lie.length<25){ status.textContent="Add a topic and make both statements at least 25 characters."; return; }
+    if(fact.toLowerCase()===lie.toLowerCase()){ status.textContent="The true fact and lie need to be different."; return; }
+    send.disabled=true; send.textContent="Submitting…";
+    try{ await submitCommunityPrompt(topic,fact,lie); closeModal(); $("community-submit-status").textContent="Submitted for review. Approved prompts can be featured in a Friday Community Show."; toast("Community prompt submitted!"); }
+    catch(error){ status.textContent=error.message||"Could not submit this prompt."; send.disabled=false; send.textContent="Try again"; }
+  };
+}
+
+/* ===================================================================
    WIRING
    =================================================================== */
 $("play-btn").addEventListener("click",onPlay);
@@ -1307,6 +1754,7 @@ $("f-album-btn").addEventListener("click",()=>{ SFX.click(); openAlbum("final");
 $("f-home-btn").addEventListener("click",()=>{ SFX.click(); renderLobby(); });
 $("album-back").addEventListener("click",()=>{ SFX.click(); if(albumBack==="final"&&lastRes) showScreen("final"); else renderLobby(); });
 $("share-btn").addEventListener("click",shareResult);
+$("community-submit-btn").addEventListener("click",openCommunitySubmit);
 $("bluff").addEventListener("input",updateMeter);
 $("lock-btn").addEventListener("click",()=>lockBluff(false));
 $("skip-btn").addEventListener("click",()=>lockBluff(true));
@@ -1331,6 +1779,19 @@ document.addEventListener("keydown",e=>{
 syncSound();
 buildPodiums();
 renderLobby();
+devvitIdentityPromise=loadDevvitIdentity().then(async()=>{
+  if (devvitServerMode) setCloudStatus("Reddit server connected", "connected");
+  else await testSupabaseConnection();
+  // The browser guest ID is stable for this browser, so XP can sync on GitHub Pages too.
+  await loadCloudPlayerProfile();
+  renderLobby();
+  await syncPlayerProfile();
+  await loadCommunityDeck();
+}).catch(error=>{
+  console.warn("Cloud startup skipped; local game remains available:", error);
+  setCloudStatus("Cloud setup incomplete · local play enabled", "warning");
+  loadCommunityDeck();
+});
 if(!SAVE.seenHelp) setTimeout(openHelp,600);
 </script>
 </body>
